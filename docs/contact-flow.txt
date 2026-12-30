@@ -1,0 +1,84 @@
+CONTACT ENQUIRY FLOW (AgencySite)
+=================================
+
+Files involved
+--------------
+- AgencySite/Views/Home/Contact.cshtml    Contact form page
+- AgencySite/Controllers/HomeController.cs  GET and POST Contact actions
+- AgencySite/Models/Enquiry.cs            Name, Email, Phone, Message
+- AgencySite/Data/AppDbContext.cs         Saves to SQLite (agency.db)
+- AgencySite/Views/Home/ThankYou.cshtml   Confirmation page
+
+
+Flow diagram
+------------
+
+  [Visitor opens /Home/Contact]
+              |
+              v
+  +-----------------------------+
+  | GET Contact()               |
+  | Return empty Enquiry form   |
+  +-----------------------------+
+              |
+              v
+  +-----------------------------+
+  | Visitor fills in the form:  |
+  | Name, Email, Phone, Message |
+  +-----------------------------+
+              |
+              v
+  [Visitor clicks "Send enquiry"]
+              |
+              v
+  +-----------------------------+
+  | POST Contact(enquiry)       |
+  | - Anti-forgery token check  |
+  | - Model binding and         |
+  |   validation                |
+  +-----------------------------+
+              |
+              v
+     < ModelState valid? >
+        |               |
+       No              Yes
+        |               |
+        v               v
+  +-------------+   +------------------------------+
+  | Show Contact|   | db.Enquiries.Add(enquiry)    |
+  | view again  |   | db.SaveChangesAsync()        |
+  | with errors |   | (row saved in SQLite)        |
+  +-------------+   +------------------------------+
+        |                       |
+        v                       v
+  [Visitor corrects      +-------------------------+
+   the form and          | Redirect to             |
+   resubmits]            | /Home/ThankYou          |
+                         +-------------------------+
+                                  |
+                                  v
+                         +-------------------------+
+                         | ThankYou page shown     |
+                         +-------------------------+
+                                  |
+                                  v
+                         [Agency reads the enquiry
+                          in the Enquiries table]
+
+
+Step by step
+------------
+1. GET /Home/Contact returns the empty form.
+2. The visitor fills in the form and submits it (POST).
+3. The anti-forgery token is checked.
+4. Model validation runs on Name, Email, Phone and Message.
+5. If invalid: the form is shown again with error messages. Go back to step 2.
+6. If valid: the enquiry is added to the database and saved.
+7. The browser is redirected to /Home/ThankYou.
+8. The ThankYou page confirms the submission.
+
+
+Notes
+-----
+- The database is created on first run by EnsureCreated() in Program.cs.
+- Email notifications are not part of this flow. Enquiries are only stored.
