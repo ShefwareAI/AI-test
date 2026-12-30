@@ -3,33 +3,51 @@
     ViewData["Title"] = "Contact";
 }
 
-<h1>Contact us</h1>
-<p>Tell us about your project and we will get back to you.</p>
-
-<form asp-action="Contact" method="post" class="contact-form">
-    <div class="field">
-        <label asp-for="Name"></label>
-        <input asp-for="Name" />
-        <span asp-validation-for="Name" class="error"></span>
+<div class="container">
+    <div class="page-header">
+        <span class="eyebrow">Contact</span>
+        <h1>Let's talk about your project</h1>
+        <p>Tell us about your goals and we will get back to you within one working day.</p>
     </div>
 
-    <div class="field">
-        <label asp-for="Email"></label>
-        <input asp-for="Email" type="email" />
-        <span asp-validation-for="Email" class="error"></span>
-    </div>
+    <div class="contact-grid">
+        <div class="form-card">
+            <form asp-action="Contact" method="post" class="contact-form">
+                <div class="field">
+                    <label asp-for="Name"></label>
+                    <input asp-for="Name" placeholder="Your full name" />
+                    <span asp-validation-for="Name" class="error"></span>
+                </div>
 
-    <div class="field">
-        <label asp-for="Phone"></label>
-        <input asp-for="Phone" type="tel" />
-        <span asp-validation-for="Phone" class="error"></span>
-    </div>
+                <div class="field">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" type="email" placeholder="you@company.com" />
+                    <span asp-validation-for="Email" class="error"></span>
+                </div>
 
-    <div class="field">
-        <label asp-for="Message"></label>
-        <textarea asp-for="Message" rows="5"></textarea>
-        <span asp-validation-for="Message" class="error"></span>
-    </div>
+                <div class="field">
+                    <label asp-for="Phone"></label>
+                    <input asp-for="Phone" type="tel" placeholder="Optional" />
+                    <span asp-validation-for="Phone" class="error"></span>
+                </div>
 
-    <button type="submit" class="button">Send enquiry</button>
-</form>
+                <div class="field">
+                    <label asp-for="Message"></label>
+                    <textarea asp-for="Message" rows="5" placeholder="What would you like to achieve?"></textarea>
+                    <span asp-validation-for="Message" class="error"></span>
+                </div>
+
+                <button type="submit" class="button">Send enquiry</button>
+            </form>
+        </div>
+
+        <aside class="side-card">
+            <h2>What happens next?</h2>
+            <ol>
+                <li>We review your enquiry.</li>
+                <li>We reply within one working day.</li>
+                <li>We book a free 30-minute call to discuss your goals.</li>
+            </ol>
+        </aside>
+    </div>
+</div>
