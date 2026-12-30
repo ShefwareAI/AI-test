@@ -3,25 +3,84 @@
 }
 
 <section class="hero">
-    <h1>Grow your business online</h1>
-    <p>We help brands get found, get noticed and get enquiries through SEO, social media and paid campaigns.</p>
-    <a class="button" asp-controller="Home" asp-action="Contact">Get in touch</a>
+    <div class="container">
+        <span class="eyebrow">Digital marketing agency</span>
+        <h1>Grow your business online</h1>
+        <p>We help brands get found, get noticed and get enquiries through SEO, social media and paid campaigns.</p>
+        <div class="hero-actions">
+            <a class="button" asp-controller="Home" asp-action="Contact">Get in touch</a>
+            <a class="button button-ghost" href="#services">See our services</a>
+        </div>
+
+        <div class="hero-stats">
+            <div><strong>120+</strong><span>Campaigns launched</span></div>
+            <div><strong>3x</strong><span>Average enquiry growth</span></div>
+            <div><strong>98%</strong><span>Client retention</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <div class="container">
+        <div class="section-intro">
+            <span class="eyebrow">What we do</span>
+            <h2>Services built to bring results</h2>
+            <p>Every service is tailored to your goals, your audience and your budget.</p>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">SEO</div>
+                <h3>Search engine optimisation</h3>
+                <p>Improve your rankings and bring in more organic traffic.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon coral">SM</div>
+                <h3>Social media marketing</h3>
+                <p>Plan, create and manage content that builds your audience.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">PPC</div>
+                <h3>Paid advertising</h3>
+                <p>Run targeted campaigns on Google and social platforms.</p>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section>
-    <h2>Our services</h2>
-    <div class="cards">
-        <div class="card">
-            <h3>Search engine optimisation</h3>
-            <p>Improve your rankings and bring in more organic traffic.</p>
+    <div class="container">
+        <div class="section-intro">
+            <span class="eyebrow">How it works</span>
+            <h2>From first call to growth</h2>
         </div>
-        <div class="card">
-            <h3>Social media marketing</h3>
-            <p>Plan, create and manage content that builds your audience.</p>
-        </div>
-        <div class="card">
-            <h3>Paid advertising</h3>
-            <p>Run targeted campaigns on Google and social platforms.</p>
+        <ol class="steps">
+            <li>
+                <h3>Discovery</h3>
+                <p>We learn about your business, goals and current results.</p>
+            </li>
+            <li>
+                <h3>Strategy</h3>
+                <p>We build a clear plan with channels, timelines and targets.</p>
+            </li>
+            <li>
+                <h3>Launch</h3>
+                <p>We create content and campaigns and put them live.</p>
+            </li>
+            <li>
+                <h3>Optimise</h3>
+                <p>We track results weekly and improve what is working.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="cta-band">
+            <span class="eyebrow" style="color:#ffd2c4">Ready to start?</span>
+            <h2>Let's grow your business together</h2>
+            <p>Tell us about your project and get a free consultation.</p>
+            <a class="button" asp-controller="Home" asp-action="Contact">Start a project</a>
         </div>
     </div>
 </section>
